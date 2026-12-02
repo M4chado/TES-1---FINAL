@@ -1,0 +1,7 @@
+google-adk>=1.0.0
+python-dotenv>=1.0.0
+pytest>=8.0.0
+pytest-asyncio>=0.23.0
+# O Smart App Control do Windows 11 bloqueou a DLL nativa do cryptography 51.0.0.
+# A série 45.x carrega normalmente e atende o authlib/joserfc usados pelo google-adk.
+cryptography>=45.0.1,<46
