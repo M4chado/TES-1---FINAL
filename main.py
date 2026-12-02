@@ -56,9 +56,10 @@ def mensagem_de_erro(erro: BaseException) -> str:
         return f"Não consegui processar agora ({type(erro).__name__}: {erro}). Tente novamente."
     codigo = api.code
     if codigo in (500, 502, 503, 504):
+        alternativa = "outro modelo" if config.MODEL == "gemini-2.5-flash" else "ex.: gemini-2.5-flash"
         return (f"O modelo '{config.MODEL}' está sobrecarregado no momento (erro {codigo}). "
                 "Aguarde alguns segundos e envie a mensagem novamente. Se persistir, "
-                "troque CLINICA_MODEL no .env (ex.: gemini-2.5-flash).")
+                f"troque CLINICA_MODEL no .env ({alternativa}).")
     if codigo == 429:
         return ("Limite de uso da API atingido (erro 429). Aguarde um pouco ou verifique a "
                 "cota da sua chave no Google AI Studio.")
